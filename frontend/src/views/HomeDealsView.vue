@@ -183,7 +183,7 @@ const resetAllFilters = () => {
             <div class="flex items-center gap-2">
               <span class="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">BadukiSales</span>
             </div>
-            <p class="hidden md:block text-[11px] text-slate-500 dark:text-slate-400">Garimpe jogos grátis e promoções insanas</p>
+            <p class="hidden md:block font-pixel text-xs uppercase tracking-wider leading-relaxed text-slate-500 dark:text-slate-300">Garimpe jogos grátis e promoções insanas</p>
           </div>
         </div>
 
