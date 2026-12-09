@@ -31,20 +31,20 @@ const statCards = computed(() => {
     {
       label: 'Total de contas',
       value: stats.value.total_users,
-      labelClass: 'text-slate-500 dark:text-slate-400',
-      valueClass: 'text-slate-900 dark:text-white'
+      labelClass: 'text-on-surface-variant',
+      valueClass: 'text-on-surface'
     },
     {
       label: 'Administradores',
       value: stats.value.total_admins,
-      labelClass: 'text-amber-600 dark:text-amber-400/80',
-      valueClass: 'text-amber-600 dark:text-amber-300'
+      labelClass: 'text-secondary',
+      valueClass: 'text-secondary'
     },
     {
       label: 'Jogadores',
       value: stats.value.total_normal,
-      labelClass: 'text-emerald-600 dark:text-emerald-400/80',
-      valueClass: 'text-emerald-600 dark:text-emerald-400'
+      labelClass: 'text-primary',
+      valueClass: 'text-primary'
     }
   ]
 })
@@ -144,19 +144,19 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 p-4 font-sf sm:p-6 lg:p-8 transition-colors duration-200">
+  <div class="min-h-screen bg-surface text-on-surface p-4 font-body sm:p-6 lg:p-8 transition-colors duration-200">
     <div class="mx-auto max-w-5xl space-y-6">
 
-      <header class="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white/90 shadow-sm dark:border-slate-800 dark:bg-slate-900 p-4 sm:flex-row sm:items-center sm:p-5">
+      <header class="flex flex-col justify-between gap-4 rounded-md border border-outline-variant bg-surface-card p-4 sm:flex-row sm:items-center sm:p-5">
         <div class="flex items-center gap-3.5">
-          <div class="flex size-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800 text-lg font-bold text-emerald-600 dark:text-emerald-400 shadow-inner" aria-hidden="true">
+          <div class="flex size-11 items-center justify-center rounded border border-outline-variant bg-surface-high text-lg font-bold text-primary" aria-hidden="true">
             {{ authStore.user?.email?.[0]?.toUpperCase() || 'U' }}
           </div>
           <div>
-            <h1 class="text-base font-bold text-slate-900 dark:text-white sm:text-lg">{{ authStore.user?.email }}</h1>
+            <h1 class="font-headline text-base font-bold text-on-surface sm:text-lg">{{ authStore.user?.email }}</h1>
             <span
-              class="mt-0.5 inline-block rounded-md border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider"
-              :class="authStore.isAdmin ? 'border-amber-400/40 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/20 dark:text-amber-300' : 'border-emerald-400/40 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300'"
+              class="mt-0.5 inline-block rounded px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider"
+              :class="authStore.isAdmin ? 'bg-secondary-container text-on-secondary-container' : 'bg-primary-container text-on-primary-container'"
             >
               {{ authStore.isAdmin ? 'Administrador' : 'Jogador' }}
             </span>
@@ -167,14 +167,14 @@ onMounted(async () => {
           <button
             type="button"
             @click="toggleTheme"
-            class="flex size-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300 dark:hover:bg-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            class="flex size-11 items-center justify-center rounded border border-outline-variant bg-surface-high text-secondary hover:border-outline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             :title="isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'"
             :aria-label="isDark ? 'Ativar modo claro' : 'Ativar modo escuro'"
           >
             <svg v-if="isDark" class="size-4.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
               <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
             </svg>
-            <svg v-else class="size-4.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg v-else class="size-4.5 text-secondary-container" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
           </button>
@@ -182,7 +182,7 @@ onMounted(async () => {
           <button
             type="button"
             @click="router.push('/')"
-            class="flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            class="flex min-h-11 items-center gap-1.5 rounded border border-outline-variant bg-surface-high px-4 py-2 text-xs font-semibold text-on-surface transition-colors hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span>🎮 Ofertas</span>
           </button>
@@ -190,43 +190,43 @@ onMounted(async () => {
           <button
             type="button"
             @click="handleLogout"
-            class="min-h-11 rounded-xl border border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300 px-4 py-2 text-xs font-semibold transition-colors hover:bg-rose-100 dark:hover:bg-rose-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+            class="min-h-11 rounded border border-error-container bg-error-container/50 text-on-error-container px-4 py-2 text-xs font-semibold transition-colors hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
           >
             Sair
           </button>
         </div>
       </header>
 
-      <div v-if="errorMessage" role="alert" class="rounded-xl border border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 p-4 text-xs dark:text-rose-300 sm:text-sm">
+      <div v-if="errorMessage" role="alert" class="rounded border border-error-container bg-error-container/40 p-4 text-xs text-on-error-container sm:text-sm">
         {{ errorMessage }}
       </div>
 
-      <div v-if="successMessage" role="status" class="rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 p-4 text-xs dark:text-emerald-300 sm:text-sm">
+      <div v-if="successMessage" role="status" class="rounded border border-primary-container bg-primary-container/15 p-4 text-xs text-primary sm:text-sm">
         {{ successMessage }}
       </div>
 
-      <section class="space-y-3 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 p-6">
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Status da Sessão</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-300">
+      <section class="space-y-3 rounded-md border border-outline-variant bg-surface-card p-6">
+        <h2 class="font-headline text-xl font-bold text-on-surface">Status da Sessão</h2>
+        <p class="text-sm text-on-surface-variant">
           Você está conectado e autenticado pelo token JWT. Seu ID:
-          <code class="ml-1 rounded border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-950 px-2 py-0.5 font-mono text-xs text-emerald-600 dark:text-emerald-400">{{ authStore.user?.id }}</code>
+          <code class="ml-1 rounded border border-outline-variant bg-surface-low px-2 py-0.5 font-mono text-xs text-primary">{{ authStore.user?.id }}</code>
         </p>
-        <p class="text-sm text-slate-500 dark:text-slate-400">
-          Nível de permissão atual: <strong class="text-slate-800 dark:text-slate-200 capitalize">{{ authStore.user?.role === 'admin' ? 'Administrador' : 'Jogador' }}</strong>.
+        <p class="text-sm text-on-surface-variant">
+          Nível de permissão atual: <strong class="text-on-surface capitalize">{{ authStore.user?.role === 'admin' ? 'Administrador' : 'Jogador' }}</strong>.
         </p>
       </section>
 
       <section v-if="authStore.isAdmin" class="space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Painel do Administrador</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 sm:text-sm">Acompanhe as contas e métricas do sistema.</p>
+            <h2 class="font-headline text-xl font-bold text-on-surface">Painel do Administrador</h2>
+            <p class="text-xs text-on-surface-variant sm:text-sm">Acompanhe as contas e métricas do sistema.</p>
           </div>
           <button
             type="button"
             @click="loadAdminData"
             :disabled="loadingUsers"
-            class="min-h-11 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            class="min-h-11 rounded border border-outline-variant bg-surface-high text-on-surface hover:border-outline px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {{ loadingUsers ? 'Carregando...' : 'Atualizar métricas' }}
           </button>
@@ -236,19 +236,19 @@ onMounted(async () => {
           <div
             v-for="card in statCards"
             :key="card.label"
-            class="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 p-5 shadow-sm"
+            class="rounded-md border border-outline-variant bg-surface-card p-5"
           >
             <span class="text-xs font-semibold uppercase tracking-wider" :class="card.labelClass">{{ card.label }}</span>
-            <p class="mt-1 text-3xl font-extrabold" :class="card.valueClass">{{ card.value }}</p>
+            <p class="mt-1 font-mono text-3xl font-bold tabular-nums" :class="card.valueClass">{{ card.value }}</p>
           </div>
         </div>
 
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 p-5 sm:p-6">
-          <h3 class="mb-4 text-base font-bold text-slate-900 dark:text-white sm:text-lg">Gerenciamento de Contas</h3>
+        <div class="overflow-hidden rounded-md border border-outline-variant bg-surface-card p-5 sm:p-6">
+          <h3 class="mb-4 font-headline text-base font-bold text-on-surface sm:text-lg">Gerenciamento de Contas</h3>
 
           <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             <table class="w-full text-left text-sm">
-              <thead class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <thead class="border-b border-outline-variant text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
                 <tr>
                   <th class="px-3 py-3">E-mail</th>
                   <th class="px-3 py-3">Cargo Atual</th>
@@ -257,18 +257,18 @@ onMounted(async () => {
                   <th class="px-3 py-3 text-right">Ações</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
-                <tr v-for="user in usersList" :key="user.id" class="transition-colors hover:bg-slate-50 dark:hover:bg-slate-850/60">
+              <tbody class="divide-y divide-outline-variant/60">
+                <tr v-for="user in usersList" :key="user.id" class="transition-colors hover:bg-surface-high">
                   <td class="px-3 py-3">
-                    <span class="font-medium text-slate-800 dark:text-slate-200">{{ user.email }}</span>
-                    <span v-if="user.id === authStore.user?.id" class="ml-2 rounded border border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-400 px-1.5 py-0.5 text-[10px] font-semibold">
+                    <span class="font-medium text-on-surface">{{ user.email }}</span>
+                    <span v-if="user.id === authStore.user?.id" class="ml-2 rounded bg-primary-container text-on-primary-container px-1.5 py-0.5 text-[10px] font-bold">
                       Você
                     </span>
                   </td>
                   <td class="px-3 py-3">
                     <span
-                      class="inline-block rounded-md border px-2 py-0.5 text-xs font-bold uppercase tracking-wider"
-                      :class="user.role === 'admin' ? 'border-amber-400/40 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/20 dark:text-amber-300' : 'border-emerald-400/40 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300'"
+                      class="inline-block rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wider"
+                      :class="user.role === 'admin' ? 'bg-secondary-container text-on-secondary-container' : 'bg-primary-container text-on-primary-container'"
                     >
                       {{ user.role === 'admin' ? 'Admin' : 'Jogador' }}
                     </span>
@@ -278,14 +278,14 @@ onMounted(async () => {
                       :value="user.role"
                       :disabled="actionLoadingUserId === user.id"
                       @change="handleUpdateRole(user, ($event.target as HTMLSelectElement).value as 'admin' | 'user')"
-                      class="rounded-lg border border-slate-300 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-50"
+                      class="rounded border border-outline-variant bg-surface-low text-on-surface px-2.5 py-1 text-xs transition-colors focus:border-primary focus-visible:outline-none disabled:opacity-50"
                       :aria-label="`Alterar cargo de ${user.email}`"
                     >
                       <option value="user">Jogador</option>
                       <option value="admin">Administrador</option>
                     </select>
                   </td>
-                  <td class="px-3 py-3 text-xs text-slate-500 dark:text-slate-400">
+                  <td class="px-3 py-3 font-mono text-xs text-on-surface-variant tabular-nums">
                     {{ user.created_at ? new Date(user.created_at).toLocaleString('pt-BR') : 'Indisponível' }}
                   </td>
                   <td class="px-3 py-3 text-right">
@@ -293,7 +293,7 @@ onMounted(async () => {
                       type="button"
                       @click="openDeleteModal(user)"
                       :disabled="actionLoadingUserId === user.id"
-                      class="inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/70 dark:hover:text-white px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:opacity-50"
+                      class="inline-flex items-center gap-1 rounded border border-error-container bg-error-container/50 text-on-error-container hover:bg-error-container px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error disabled:opacity-50"
                       :title="`Deletar conta de ${user.email}`"
                     >
                       <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -304,7 +304,7 @@ onMounted(async () => {
                   </td>
                 </tr>
                 <tr v-if="usersList.length === 0">
-                  <td colspan="5" class="py-6 text-center text-slate-400">Nenhuma conta encontrada.</td>
+                  <td colspan="5" class="py-6 text-center text-outline">Nenhuma conta encontrada.</td>
                 </tr>
               </tbody>
             </table>
@@ -312,9 +312,9 @@ onMounted(async () => {
         </div>
       </section>
 
-      <section v-else class="space-y-2 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 p-6">
-        <h3 class="text-lg font-bold text-emerald-600 dark:text-emerald-300">Espaço do Jogador</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-300">
+      <section v-else class="space-y-2 rounded-md border border-outline-variant bg-surface-card p-6">
+        <h3 class="font-headline text-lg font-bold text-primary">Espaço do Jogador</h3>
+        <p class="text-sm text-on-surface-variant">
           Sua conta está ativa e você pode navegar à vontade pelas ofertas! As ferramentas de moderação e listagem de usuários são exclusivas dos administradores.
         </p>
       </section>
@@ -323,26 +323,26 @@ onMounted(async () => {
 
     <div
       v-if="isDeleteModalOpen && userToDelete"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-surface-lowest/90 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      <div class="w-full max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 p-6 shadow-2xl">
+      <div class="w-full max-w-md space-y-4 rounded-md border border-outline-variant bg-surface-card p-6">
         <div class="flex items-center gap-3">
-          <div class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-rose-500/20 bg-rose-500/10 text-xl text-rose-500 dark:text-rose-400" aria-hidden="true">
+          <div class="flex size-10 shrink-0 items-center justify-center rounded border border-error-container bg-error-container/40 text-xl text-error" aria-hidden="true">
             ⚠️
           </div>
           <div>
-            <h3 id="modal-title" class="text-base font-bold text-slate-900 dark:text-white">Confirmar exclusão de conta</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Esta ação é irreversível e removerá todos os dados do usuário.</p>
+            <h3 id="modal-title" class="font-headline text-base font-bold text-on-surface">Confirmar exclusão de conta</h3>
+            <p class="text-xs text-on-surface-variant">Esta ação é irreversível e removerá todos os dados do usuário.</p>
           </div>
         </div>
 
-        <div class="rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950 p-3 text-xs text-slate-700 dark:text-slate-300">
+        <div class="rounded border border-outline-variant bg-surface-low p-3 text-xs text-on-surface-variant">
           <p>Você está prestes a deletar a conta de:</p>
-          <p class="mt-1 font-semibold text-rose-600 dark:text-rose-300">{{ userToDelete.email }}</p>
-          <p v-if="userToDelete.id === authStore.user?.id" class="mt-2 text-amber-600 dark:text-amber-400 font-medium">
+          <p class="mt-1 font-semibold text-error">{{ userToDelete.email }}</p>
+          <p v-if="userToDelete.id === authStore.user?.id" class="mt-2 text-secondary font-medium">
             Atenção: Esta é a sua própria conta! Ao confirmar, você será deslogado do sistema imediatamente.
           </p>
         </div>
@@ -351,7 +351,7 @@ onMounted(async () => {
           <button
             type="button"
             @click="closeDeleteModal"
-            class="min-h-10 rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            class="min-h-10 rounded border border-outline-variant bg-surface-high hover:border-outline text-on-surface px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Cancelar
           </button>
@@ -359,7 +359,7 @@ onMounted(async () => {
             type="button"
             @click="confirmDeleteUser"
             :disabled="actionLoadingUserId === userToDelete.id"
-            class="min-h-10 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-md transition-colors hover:bg-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:opacity-50"
+            class="min-h-10 rounded bg-error-container px-4 py-2 text-xs font-bold text-on-error-container transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error disabled:opacity-50"
           >
             {{ actionLoadingUserId === userToDelete.id ? 'Deletando...' : 'Sim, deletar conta' }}
           </button>

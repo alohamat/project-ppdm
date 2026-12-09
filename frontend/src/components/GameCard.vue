@@ -38,8 +38,8 @@ const storeBadgeConfig = computed(() => {
   return {
     label: isEpic ? 'Epic Games' : 'Steam',
     variantClasses: isEpic
-      ? 'border-slate-300 bg-white/90 text-slate-800 dark:border-slate-700 dark:bg-slate-950/90 dark:text-slate-200'
-      : 'border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-800/80 dark:bg-sky-950/90 dark:text-sky-200',
+      ? 'border-outline-variant bg-surface-lowest text-on-surface'
+      : 'border-outline-variant bg-surface-lowest text-primary',
     isEpic
   }
 })
@@ -48,18 +48,18 @@ const discountBadge = computed(() => {
   if (isFree.value) {
     return {
       text: '100% OFF',
-      classes: 'bg-emerald-600 uppercase font-bold text-white shadow-emerald-500/20'
+      classes: 'bg-secondary-container uppercase font-bold text-on-secondary-container'
     }
   }
   if (isUpcoming.value) {
     return {
       text: 'Em breve',
-      classes: 'bg-violet-600 uppercase font-semibold text-white shadow-violet-500/20'
+      classes: 'border border-secondary-container bg-surface-high uppercase font-semibold text-secondary'
     }
   }
   return {
     text: `-${props.deal.discount_percent}%`,
-    classes: 'bg-emerald-600 font-bold text-white shadow-emerald-500/20'
+    classes: 'bg-primary-container font-bold text-on-primary-container'
   }
 })
 
@@ -72,10 +72,10 @@ const hasStrikethroughPrice = computed(() => {
 
 <template>
   <article
-    class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white/90 dark:border-slate-800/80 dark:bg-slate-900/70 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-xl hover:shadow-slate-300/40 dark:hover:shadow-black/40"
+    class="group relative flex flex-col justify-between overflow-hidden rounded-md border border-outline-variant bg-surface-card transition-colors duration-200 hover:border-outline hover:bg-surface-high"
     :class="{ 'opacity-85 grayscale hover:grayscale-0 hover:opacity-100': isUpcoming }"
   >
-    <div class="relative aspect-video w-full overflow-hidden bg-slate-950">
+    <div class="relative aspect-video w-full overflow-hidden bg-surface-lowest">
       <img
         v-if="!imageError && deal.image_url"
         :src="deal.image_url"
@@ -84,17 +84,17 @@ const hasStrikethroughPrice = computed(() => {
         width="460"
         height="215"
         @error="imageError = true"
-        class="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+        class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
       />
-      <div v-else class="flex size-full items-center justify-center text-xs font-medium text-slate-500">
+      <div v-else class="flex size-full items-center justify-center text-xs font-medium text-outline">
         <span>Imagem indisponível</span>
       </div>
 
-      <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/30 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-card/95 via-surface-card/25 to-transparent"></div>
 
       <div class="absolute top-2.5 left-2.5 flex items-center">
         <span
-          class="flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase shadow-sm backdrop-blur-md"
+          class="flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-semibold uppercase"
           :class="storeBadgeConfig.variantClasses"
         >
           <svg class="size-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -112,17 +112,17 @@ const hasStrikethroughPrice = computed(() => {
       </div>
 
       <div class="absolute top-2.5 right-2.5">
-        <span class="inline-block rounded-md px-2 py-0.5 text-xs shadow-md" :class="discountBadge.classes">
+        <span class="inline-block rounded px-2 py-0.5 font-mono text-xs tabular-nums" :class="discountBadge.classes">
           {{ discountBadge.text }}
         </span>
       </div>
 
       <div class="absolute bottom-2 inset-x-2.5 flex items-center justify-between text-xs">
-        <div v-if="expirationInfo" class="flex items-center gap-1 font-semibold truncate" :class="expirationInfo.isUrgent ? 'text-amber-300' : 'text-slate-300'">
-          <span class="inline-block size-1.5 rounded-full" :class="expirationInfo.isUrgent ? 'bg-amber-400 animate-ping' : 'bg-emerald-400'"></span>
+        <div v-if="expirationInfo" class="flex items-center gap-1.5 font-semibold truncate" :class="expirationInfo.isUrgent ? 'text-secondary' : 'text-on-surface-variant'">
+          <span class="inline-block size-1.5 rounded-full" :class="expirationInfo.isUrgent ? 'bg-secondary-container' : 'bg-primary-container'"></span>
           <span>{{ expirationInfo.text }}</span>
         </div>
-        <div v-else-if="upcomingInfo" class="text-violet-300 font-medium truncate">
+        <div v-else-if="upcomingInfo" class="text-secondary font-medium truncate">
           {{ upcomingInfo }}
         </div>
       </div>
@@ -131,7 +131,7 @@ const hasStrikethroughPrice = computed(() => {
     <div class="flex flex-1 flex-col justify-between gap-3.5 p-3.5 sm:p-4">
       <div class="space-y-1.5">
         <h3
-          class="line-clamp-1 text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 transition-colors group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
+          class="font-headline line-clamp-1 text-sm sm:text-base font-semibold text-on-surface transition-colors group-hover:text-primary"
           :title="deal.title"
         >
           {{ deal.title }}
@@ -139,19 +139,19 @@ const hasStrikethroughPrice = computed(() => {
 
         <div class="flex items-baseline gap-2">
           <template v-if="isUpcoming">
-            <span class="text-xs sm:text-sm font-semibold text-violet-600 dark:text-violet-300">Em breve de graça</span>
+            <span class="text-xs sm:text-sm font-semibold text-secondary">Em breve de graça</span>
           </template>
 
           <template v-else>
             <span
-              class="text-base sm:text-lg font-black"
-              :class="isFree ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-slate-100'"
+              class="font-mono text-base sm:text-lg font-bold tabular-nums"
+              :class="isFree ? 'text-secondary' : 'text-primary'"
             >
               {{ isFree ? 'Grátis' : formatCurrencyBRL(deal.final_price) }}
             </span>
             <span
               v-if="hasStrikethroughPrice"
-              class="text-xs text-slate-400 dark:text-slate-500 line-through"
+              class="font-mono text-xs text-outline line-through tabular-nums"
               :title="`Preço original: ${formatCurrencyBRL(deal.original_price)}`"
             >
               {{ formatCurrencyBRL(deal.original_price) }}
@@ -164,10 +164,11 @@ const hasStrikethroughPrice = computed(() => {
         :href="deal.store_url"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100/90 text-slate-700 hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-700 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:border-emerald-500 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300 px-3.5 py-2 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 active:scale-[0.98]"
+        class="flex min-h-10 w-full items-center justify-center gap-2 rounded border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2"
+        :class="isFree ? 'border-secondary-container bg-secondary-container text-on-secondary-container hover:bg-secondary focus-visible:ring-secondary' : 'border-outline-variant bg-surface-high text-on-surface hover:border-primary-container hover:bg-primary-container hover:text-on-primary-container focus-visible:ring-primary'"
       >
         <span>{{ actionText }}</span>
-        <svg class="size-3.5 text-slate-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg class="size-3.5 opacity-80 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
         </svg>
       </a>
