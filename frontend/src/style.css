@@ -18,10 +18,67 @@
   font-display: swap;
 }
 
+/* Paleta base = TEMA ESCURO (padrão do site) */
 @theme {
   --font-sf: 'sf', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-pixel: 'PixelGame', 'sf', system-ui, sans-serif; 
+  --font-pixel: 'PixelGame', 'sf', system-ui, sans-serif;
   --color-slate-850: #131b2e;
+
+  /* Textos e bordas */
+  --color-on-surface: #E2E2E5;
+  --color-on-surface-variant: #BACBB9;
+  --color-outline: #859585;
+  --color-outline-variant: #3B4A3D;
+
+  /* Verde Esmeralda vibrante — Promoções, descontos e CTAs principais */
+  --color-primary: #75FF9E;
+  --color-on-primary: #003918;
+  --color-primary-container: #00E676;
+  --color-on-primary-container: #003D1A;
+
+  /* Âmbar vibrante — Avisos importantes, jogos grátis e menor preço histórico */
+  --color-secondary: #FFD799;
+  --color-on-secondary: #432C00;
+  --color-secondary-container: #FEB300;
+  --color-on-secondary-container: #3D2600;
+
+  /* Erro / Expirado */
+  --color-error: #FFB4AB;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+}
+
+/* TEMA CLARO: mesmas variáveis, com tons mais escuros e menos saturados
+   para o texto ter contraste suficiente sobre fundo claro. */
+html:not(.dark) {
+  /* Textos e bordas */
+  --color-on-surface: #1A1C1E;
+  --color-on-surface-variant: #3F4A40;
+  --color-outline: #6F7A6F;
+  --color-outline-variant: #C3CDC3;
+
+  /* Verde: texto/ícones em verde escuro; botões em verde médio com texto escuro */
+  --color-primary: #00693A;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #2DD47A;
+  --color-on-primary-container: #00210E;
+
+  /* Âmbar: texto em marrom-âmbar escuro; destaques em âmbar suave com texto escuro */
+  --color-secondary: #865300;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFD98A;
+  --color-on-secondary-container: #2B1A00;
+
+  /* Erro */
+  --color-error: #BA1A1A;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+}
+
+@layer base {
+  .dark body {
+    color: var(--color-on-surface);
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

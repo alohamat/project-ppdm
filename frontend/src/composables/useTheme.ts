@@ -4,12 +4,8 @@ const isDark = ref(true)
 
 export function useTheme() {
   const initTheme = () => {
-    const saved = localStorage.getItem('badukisales_theme')
-    if (saved) {
-      isDark.value = saved === 'dark'
-    } else {
-      isDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches
-    }
+    // O site sempre começa no modo escuro; o botão da lua/sol só alterna na sessão atual.
+    isDark.value = true
     applyTheme()
   }
 
@@ -38,4 +34,3 @@ export function useTheme() {
     toggleTheme
   }
 }
-
