@@ -178,7 +178,7 @@ const resetAllFilters = () => {
     <header class="sticky top-0 z-50 border-b border-outline-variant bg-surface-lowest">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <div class="flex items-center gap-3">
-          <div class="flex size-10 shrink-0 items-center justify-center rounded border border-primary-container/40 bg-primary-container/15 text-xl" aria-hidden="true"><img src="/miteido.png" alt="" class="size-7 object-contain" /></div>
+          <div class="flex size-10 shrink-0 items-center justify-center rounded border border-primary-container/40 bg-primary-container/15 text-xl" aria-hidden="true"><img src="/BadukiSales.png" alt="" class="size-7 object-contain" /></div>
           <div>
             <div class="flex items-center gap-2">
               <span class="font-headline text-base sm:text-lg font-bold tracking-tight text-on-surface">BadukiSales</span>
